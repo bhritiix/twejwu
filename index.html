@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tejesinwi 🍒</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #5a001a, #8b0033);
+      font-family: Georgia, serif;
+      text-align: center;
+      overflow: hidden;
+      margin-top: 120px;
+      color: gold;
+    }
+
+    h1 {
+      font-size: 45px;
+      text-shadow: 0 0 15px gold;
+    }
+
+    button {
+      background-color: transparent;
+      color: gold;
+      border: 2px solid gold;
+      padding: 15px 35px;
+      font-size: 18px;
+      margin: 15px;
+      cursor: pointer;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: gold;
+      color: #5a001a;
+      transform: scale(1.1);
+    }
+
+    .floating {
+      position: fixed;
+      font-size: 28px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Tejesinwi… will you be my Valentine? 🍒✨</h1>
+
+  <button onclick="yesClicked()">YES 🍷</button>
+  <button id="noBtn" onclick="noClicked()">NO 💔</button>
+
+  <script>
+    function yesClicked() {
+      document.body.innerHTML = `
+        <h1 style="font-size:55px; color:gold;">
+        ACCESS GRANTED ✨🍒<br>
+        Cherry Wine Energy Activated.
+        </h1>
+      `;
+    }
+
+    function noClicked() {
+      const noBtn = document.getElementById("noBtn");
+      noBtn.style.position = "absolute";
+      noBtn.style.left = Math.random() * window.innerWidth + "px";
+      noBtn.style.top = Math.random() * window.innerHeight + "px";
+    }
+
+    // Floating cherries
+    setInterval(() => {
+      createFloating("🍒");
+    }, 500);
+
+    // Floating gold sparkles
+    setInterval(() => {
+      createFloating("✨");
+    }, 800);
+
+    // Floating hearts
+    setInterval(() => {
+      createFloating("❤️");
+    }, 1100);
+
+    function createFloating(symbol) {
+      const element = document.createElement("div");
+      element.className = "floating";
+      element.innerHTML = symbol;
+      element.style.left = Math.random() * window.innerWidth + "px";
+      element.style.top = window.innerHeight + "px";
+      document.body.appendChild(element);
+
+      setTimeout(() => {
+        element.remove();
+      }, 6000);
+    }
+  </script>
+
+</body>
+</html>
